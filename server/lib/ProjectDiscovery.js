@@ -107,9 +107,9 @@ async function analyzeProject(projectPath, projectName) {
   project.ports = getDefaultPorts(project);
 
   // Add special handling for known projects
-  project = enhanceKnownProjects(project);
+  const enhancedProject = enhanceKnownProjects(project);
 
-  return project;
+  return enhancedProject;
 }
 
 /**
