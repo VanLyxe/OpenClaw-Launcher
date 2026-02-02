@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 OpenClaw Project Launcher</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-rocket"></i> OpenClaw Project Launcher</h1>
+            <p>Deploy and test any project from anywhere</p>
+            <div class="status-bar">
+                <div id="connectionStatus" class="status disconnected">
+                    <i class="fas fa-circle"></i> Connecting...
+                </div>
+                <div id="ngrokStatus" class="status">
+                    <i class="fas fa-globe"></i> <span id="ngrokText">Ngrok: Checking...</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Projects Grid -->
+            <section class="projects-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-folder-open"></i> Discovered Projects</h2>
+                    <button id="refreshBtn" class="btn btn-secondary">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+                
+                <div id="projectsGrid" class="projects-grid">
+                    <div class="loading-card">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Discovering projects...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Global Terminal -->
+            <section class="terminal-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-terminal"></i> Web Terminal</h2>
+                    <button id="terminalToggle" class="btn btn-secondary">
+                        <i class="fas fa-expand"></i> Open Terminal
+                    </button>
+                </div>
+                <div id="terminalContainer" class="terminal-container hidden">
+                    <div class="terminal-header">
+                        <span>Terminal</span>
+                        <button id="terminalClose" class="btn-close">&times;</button>
+                    </div>
+                    <div id="terminal"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Project Modal -->
+    <div id="projectModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Project Details</h3>
+                <button id="modalClose" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="project-details">
+                    <div class="detail-group">
+                        <label>Status:</label>
+                        <span id="modalStatus" class="status-badge">Stopped</span>
+                    </div>
+                    <div class="detail-group">
+                        <label>Port:</label>
+                        <span id="modalPort">3000</span>
+                    </div>
+                    <div class="detail-group">
+                        <label>Public URL:</label>
+                        <a id="modalUrl" href="#" target="_blank">Not available</a>
+                    </div>
+                    <div class="detail-group">
+                        <label>Path:</label>
+                        <span id="modalPath">/path/to/project</span>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button id="startBtn" class="btn btn-success">
+                        <i class="fas fa-play"></i> Start
+                    </button>
+                    <button id="stopBtn" class="btn btn-danger">
+                        <i class="fas fa-stop"></i> Stop
+                    </button>
+                    <button id="tunnelBtn" class="btn btn-info">
+                        <i class="fas fa-globe"></i> Create Tunnel
+                    </button>
+                    <button id="terminalProjectBtn" class="btn btn-secondary">
+                        <i class="fas fa-terminal"></i> Open Terminal
+                    </button>
+                </div>
+
+                <div class="logs-section">
+                    <h4><i class="fas fa-file-alt"></i> Live Logs</h4>
+                    <div id="projectLogs" class="logs-container">
+                        <div class="log-empty">No logs yet. Start the project to see output.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css" />
+    <script src="script.js"></script>
+</body>
+</html>
